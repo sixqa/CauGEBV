@@ -1,0 +1,98 @@
+# CauGEBV Simulation Configuration
+# Defines simulation scenarios for v0_small dataset generation.
+
+defaults:
+  n_samples: 80
+  n_snps: 500
+  n_chromosomes: 5
+  n_families: 8
+  n_populations: 2
+  maf_min: 0.05
+  maf_max: 0.5
+  missing_rate: 0.02
+  trait_name: "body_weight"
+  unit: "g"
+  n_qtn: 20
+  heritability: 0.4
+  effect_distribution: "normal"
+  environmental_sd: 1.0
+  family_effect_sd: 0.0
+  population_effect_sd: 0.0
+  batch_effect_sd: 0.0
+  pond_effect_sd: 0.0
+  gxe_effect: false
+  random_seed: 20260511
+  replicates_per_scenario: 2
+
+scenarios:
+  simple_additive:
+    description: "Simple additive genetic architecture"
+    n_qtn: 20
+    heritability: 0.4
+    effect_distribution: normal
+
+  few_large_qtl:
+    description: "Few large-effect QTLs dominate the trait"
+    n_qtn: 5
+    heritability: 0.4
+    effect_distribution: mixed
+
+  highly_polygenic:
+    description: "Highly polygenic trait with many small-effect QTLs"
+    n_qtn: 100
+    heritability: 0.4
+    effect_distribution: normal
+
+  low_heritability:
+    description: "Trait with low heritability (h2=0.1)"
+    n_qtn: 20
+    heritability: 0.1
+    effect_distribution: normal
+
+  high_heritability:
+    description: "Trait with high heritability (h2=0.7)"
+    n_qtn: 20
+    heritability: 0.7
+    effect_distribution: normal
+
+  population_structure_confounding:
+    description: "Population structure as confounder"
+    n_qtn: 20
+    heritability: 0.4
+    effect_distribution: normal
+    population_effect_sd: 1.0
+
+  family_confounding:
+    description: "Family structure as confounder"
+    n_qtn: 20
+    heritability: 0.4
+    effect_distribution: normal
+    family_effect_sd: 1.0
+
+  batch_pond_confounding:
+    description: "Batch and pond effects as confounders"
+    n_qtn: 20
+    heritability: 0.4
+    effect_distribution: normal
+    batch_effect_sd: 0.8
+    pond_effect_sd: 0.8
+
+  genotype_environment_interaction:
+    description: "Genotype-by-environment interaction (GxE)"
+    n_qtn: 20
+    heritability: 0.4
+    effect_distribution: normal
+    gxe_effect: true
+
+  cross_family_prediction:
+    description: "Cross-family prediction scenario"
+    n_qtn: 20
+    heritability: 0.4
+    effect_distribution: normal
+    family_effect_sd: 0.5
+
+  low_density_panel_simulation:
+    description: "Simulation for low-density SNP panel evaluation"
+    n_qtn: 20
+    heritability: 0.4
+    effect_distribution: normal

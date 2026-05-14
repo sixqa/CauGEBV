@@ -1,0 +1,44 @@
+# Model Fitting Configuration Template
+
+# Input data paths
+data:
+  vcf: data/raw/genotype.vcf.gz
+  phenotype: data/raw/phenotype.csv
+  covariates: data/raw/covariates.csv  # optional
+  trait: body_weight  # trait name to analyze
+
+# Model configuration
+model:
+  type: caugebv  # options: caugebv, ridge, gblup, weighted_gblup, phenotype_baseline, covariate_adjusted
+  
+  # CauGEBV-specific parameters
+  caugebv:
+    # Background model
+    background_model: gblup  # options: gblup, ridge
+    
+    # Causal weight threshold (SNPs with weight > threshold are prioritized)
+    causal_weight_threshold: 0.01
+    
+    # GWAS parameters
+    gwas:
+      method: linear
+      pvalue_threshold: 0.05
+      
+    # DML (Double Machine Learning) parameters
+    dml:
+      n_folds: 5
+      ml_model_y: ridge  # ML model for outcome regression
+      ml_model_t: ridge  # ML model for treatment regression
+      
+    # Causal weight builder parameters
+    weight_builder:
+      gwas_weight: 0.3
+      dml_weight: 0.5
+      stability_weight: 0.2
+
+# Output configuration
+output:
+  directory: results/body_weight
+  save_model: true
+  save_snp_effects: true
+  save_individual_results: true

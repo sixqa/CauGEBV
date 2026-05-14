@@ -1,0 +1,43 @@
+# Quality Control Configuration Template
+
+genotype_qc:
+  # SNP missing rate threshold (remove SNPs with higher missing rate)
+  snp_missing_threshold: 0.1
+  
+  # Sample missing rate threshold (remove samples with higher missing rate)
+  sample_missing_threshold: 0.1
+  
+  # Minor allele frequency filtering
+  min_maf: 0.01
+  max_maf: 0.5
+  
+  # Hardy-Weinberg equilibrium p-value threshold (optional)
+  hwe_threshold: 1e-6
+  
+  # Imputation method for missing genotypes
+  imputation_method: mean  # options: mean, median, mode
+
+phenotype_qc:
+  # Outlier detection and removal
+  remove_outliers: true
+  outlier_method: iqr  # options: iqr, zscore
+  outlier_threshold: 3.0
+  
+  # Maximum allowed missing rate per trait
+  max_missing_rate: 0.1
+
+covariate_qc:
+  # Standardize numeric covariates
+  standardize: true
+  
+  # Encode categorical variables
+  encode_categorical: true
+  encoding_method: dummy  # options: dummy, onehot
+  
+  # Variance inflation factor threshold for collinearity
+  vif_threshold: 10.0
+
+output:
+  write_filtered_vcf: true
+  write_qc_report: true
+  report_format: txt  # txt, json

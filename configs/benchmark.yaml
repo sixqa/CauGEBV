@@ -1,0 +1,34 @@
+# CauGEBV Benchmark Configuration
+# Runs model comparison across simulated datasets.
+
+dataset_dir: data/simulated/v0_small
+output_dir: results/benchmark/v0_small_m1
+trait_name: body_weight
+
+models:
+  - phenotype
+  - covariate-adjusted
+  - ridge
+  - fast-gblup
+  - weighted-gblup
+  - gwas-assisted-gblup
+
+split_types:
+  - in_sample
+  - random_kfold
+  - family_holdout
+  - population_holdout
+  - batch_holdout
+  - pond_holdout
+
+n_splits: 3
+random_seed: 20260511
+max_replicates_per_scenario: 1
+run_in_sample_eval: true
+run_holdout_eval: true
+
+genotype_qc:
+  max_snp_missing: 0.2
+  max_sample_missing: 0.2
+  min_maf: 0.01
+  imputation_method: mean

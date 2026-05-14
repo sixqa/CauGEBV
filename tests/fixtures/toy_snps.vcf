@@ -1,0 +1,12 @@
+##fileformat=VCFv4.2
+##source=CauGEBV_Test
+##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	Sample_A	Sample_B	Sample_C	Sample_D
+1	1000	1:1000	A	G	.	PASS	.	GT	0/0	0/1	1/1	./.
+1	2000	1:2000	C	T	.	PASS	.	GT	0/1	0/0	0/1	1/1
+1	3000	1:3000	G	A	.	PASS	.	GT	1/1	./.	0/0	0/1
+1	4000	1:4000	T	C	.	PASS	.	GT	0|1	1|0	0|0	1|1
+1	5000	1:5000	A	AT	.	PASS	.	GT	0/0	0/1	1/1	0/0
+1	6000	1:6000	A	G,C	.	PASS	.	GT	0/0	0/1	0/2	1/1
+1	7000	1:7000	AT	A	.	PASS	.	GT	0/0	0/1	1/1	0/0
+1	8000	1:8000	C	G	.	PASS	.	GT	0/0	0/0	0/0	0/0

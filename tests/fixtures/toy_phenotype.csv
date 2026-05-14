@@ -1,0 +1,6 @@
+sample_id,trait_name,trait_value,unit,measurement_date
+Sample_A,body_weight,10.5,g,2026-01-01
+Sample_B,body_weight,12.1,g,2026-01-01
+Sample_C,body_weight,9.8,g,2026-01-01
+Sample_D,body_weight,13.2,g,2026-01-01
+Sample_E,body_weight,11.0,g,2026-01-01

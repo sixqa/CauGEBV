@@ -1,0 +1,40 @@
+# CauGEBV SNP Panel Evaluation Configuration
+
+dataset_dir: data/simulated/v0_small
+output_dir: results/panel/v0_small
+trait_name: body_weight
+
+panel_methods:
+  - random
+  - gwas_top
+  - dml_top
+  - causal_weight_top
+  - hybrid
+
+panel_sizes:
+  - 50
+  - 100
+  - 300
+  - 500
+
+prediction_models:
+  - ridge
+  - fast-gblup
+
+random_seed: 20260511
+max_replicates_per_scenario: 1
+target_relative_accuracy: 0.95
+
+genotype_qc:
+  max_snp_missing: 0.2
+  max_sample_missing: 0.2
+  min_maf: 0.01
+  imputation_method: mean
+
+dml:
+  max_snps: 200
+  n_splits: 3
+
+causal_weight:
+  weight_method: abs_beta_stability
+  normalize: true
